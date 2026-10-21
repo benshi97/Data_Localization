@@ -1,0 +1,33 @@
+&simulation
+    itestr4=-6
+    ngen=706715
+    iopt=0
+    maxtime=84000
+    disk_io='mpiio'
+/
+
+&pseudo
+    npsamax=4
+/
+
+&dmclrdmc
+    tbra=0.1
+    etry=-10.36248471414198
+    Klrdmc=0.0
+    alat=-0.1
+    alat2=0.0
+    gamma=0.0
+    typereg=6
+    npow=0.0
+    parcutg=1
+/
+
+&readio
+/
+
+&parameters
+/
+
+&kpoints
+/
+
