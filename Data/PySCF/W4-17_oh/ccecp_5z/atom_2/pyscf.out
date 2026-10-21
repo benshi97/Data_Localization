@@ -1,0 +1,244 @@
+==============================================================================
+System: oh
+Level: ccecp_5z
+Counterpoise component: atom_2
+Atoms: [('ghost-O', (0.0, 0.0, 0.0)), ('H', (0.0, 0.0, 0.97066019))]
+Basis: {'H': 'ccecp-aug-cc-pv5z', 'O': 'ccecp-aug-cc-pv5z'}
+ECP: {'H': 'ccecp', 'O': 'ccecp'}
+Charge: 0; spin (2S): 1; multiplicity: 2
+Threads: 96; PySCF memory: 660000 MB
+==============================================================================
+#INFO: **** input file is /mnt/ceph/users/bshi1/DMC/26_08_23-W417_CC/W4-17_oh/ccecp_5z/atom_2/ccsd_t.py ****
+#!/usr/bin/env python3
+"""Counterpoise atom_2 calculation for W4-17 oh."""
+
+import os
+
+from pyscf import cc, gto, lib, scf
+
+
+SYSTEM = 'oh'
+LEVEL = 'ccecp_5z'
+FRAGMENT = 'atom_2'
+ATOMS = [('ghost-O', (0.0, 0.0, 0.0)), ('H', (0.0, 0.0, 0.97066019))]
+BASIS = {'H': 'ccecp-aug-cc-pv5z', 'O': 'ccecp-aug-cc-pv5z'}
+ECP = {'H': 'ccecp', 'O': 'ccecp'}
+CHARGE = 0
+SPIN = 1
+NTHREADS = int(os.environ.get("OMP_NUM_THREADS", "1"))
+MEMORY_MB = int(os.environ.get("PYSCF_MAX_MEMORY", "4000"))
+
+lib.num_threads(NTHREADS)
+
+print("=" * 78, flush=True)
+print(f"System: {SYSTEM}", flush=True)
+print(f"Level: {LEVEL}", flush=True)
+print(f"Counterpoise component: {FRAGMENT}", flush=True)
+print(f"Atoms: {ATOMS}", flush=True)
+print(f"Basis: {BASIS}", flush=True)
+print(f"ECP: {ECP if ECP else 'none (all electron)'}", flush=True)
+print(f"Charge: {CHARGE}; spin (2S): {SPIN}; multiplicity: {SPIN + 1}", flush=True)
+print(f"Threads: {NTHREADS}; PySCF memory: {MEMORY_MB} MB", flush=True)
+print("=" * 78, flush=True)
+
+mol = gto.M(
+    atom=ATOMS,
+    unit="Angstrom",
+    charge=CHARGE,
+    spin=SPIN,
+    basis=BASIS,
+    ecp=ECP,
+    symmetry=False,
+    max_memory=MEMORY_MB,
+    verbose=5,
+)
+
+print("Starting UHF", flush=True)
+mf = scf.UHF(mol)
+mf.conv_tol = 1.0e-10
+mf.max_cycle = 100
+mf.diis_space = 12
+mf.kernel()
+if not mf.converged:
+    raise RuntimeError("UHF did not converge")
+
+s_squared, multiplicity = mf.spin_square()
+print(f"UHF <S^2> = {s_squared:.12f}", flush=True)
+print(f"UHF multiplicity estimate = {multiplicity:.12f}", flush=True)
+
+print("Starting UCCSD", flush=True)
+uccsd = cc.UCCSD(mf)
+uccsd.conv_tol = 1.0e-8
+uccsd.max_cycle = 100
+uccsd.kernel()
+if not uccsd.converged:
+    raise RuntimeError("UCCSD did not converge")
+
+print("Starting unrestricted perturbative triples correction", flush=True)
+triples_correction = uccsd.ccsd_t()
+uccsd_t_energy = uccsd.e_tot + triples_correction
+
+print("", flush=True)
+print("=" * 78, flush=True)
+print("FINAL ENERGIES", flush=True)
+print(f"FINAL_UHF_ENERGY_HARTREE = {mf.e_tot:.16f}", flush=True)
+print(
+    f"FINAL_UCCSD_CORRELATION_ENERGY_HARTREE = {uccsd.e_corr:.16f}",
+    flush=True,
+)
+print(f"FINAL_UCCSD_TOTAL_ENERGY_HARTREE = {uccsd.e_tot:.16f}", flush=True)
+print(f"FINAL_TRIPLES_CORRECTION_HARTREE = {triples_correction:.16f}", flush=True)
+print(f"FINAL_UCCSD_T_TOTAL_ENERGY_HARTREE = {uccsd_t_energy:.16f}", flush=True)
+print("CALCULATION_COMPLETED_SUCCESSFULLY", flush=True)
+print("=" * 78, flush=True)
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='worker7021', release='6.6.142.1.fi', version='#1 SMP Thu Jun  4 19:31:00 EDT 2026', machine='x86_64')  Threads 96
+Python 3.10.13 (main, May  1 2024, 20:55:07) [GCC 11.4.0]
+numpy 1.26.4  scipy 1.13.0  h5py 3.11.0
+Date: Mon Aug 24 00:43:56 2026
+PySCF version 2.8.0
+PySCF path  /mnt/home/bshi1/Programs/cpu/pyscf
+GIT HEAD (branch master) 7aaee879fffe4bbbdea6b4824b9bb4153fcf12e4
+
+[ENV] PYSCF_TMPDIR /tmp
+[ENV] PYSCF_MAX_MEMORY 660000
+[ENV] PYSCF_EXT_PATH :/mnt/home/bshi1/Programs/cpu/pyscf-forge
+[CONFIG] conf_file None
+[INPUT] verbose = 5
+[INPUT] max_memory = 660000 
+[INPUT] num. atoms = 2
+[INPUT] num. electrons = 1
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 1
+[INPUT] symmetry False subgroup None
+[INPUT] Mole.unit = Angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 GHOST-O   0.000000000000   0.000000000000   0.000000000000 AA    0.000000000000   0.000000000000   0.000000000000 Bohr   0.0
+[INPUT]  2 H      0.000000000000   0.000000000000   0.970660190000 AA    0.000000000000   0.000000000000   1.834281919118 Bohr   0.0
+[INPUT] ---------------- BASIS SET ---------------- 
+[INPUT] l, kappa, [nprim/nctr], expnt,             c_1 c_2 ...
+[INPUT] H
+[INPUT] 0    0    [8    /1   ]  23.843185         0.0041149
+                                10.212443         0.0104644
+                                4.374164          0.0280111
+                                1.873529          0.0758862
+                                0.802465          0.1821062
+                                0.343709          0.3485214
+                                0.147217          0.3782313
+                                0.063055          0.1164241
+[INPUT] 0    0    [1    /1   ]  0.026925             1
+[INPUT] 0    0    [1    /1   ]  0.068025             1
+[INPUT] 0    0    [1    /1   ]  0.17186              1
+[INPUT] 0    0    [1    /1   ]  0.434193             1
+[INPUT] 0    0    [1    /1   ]  1.096959             1
+[INPUT] 1    0    [1    /1   ]  0.087526             1
+[INPUT] 1    0    [1    /1   ]  0.236875             1
+[INPUT] 1    0    [1    /1   ]  0.641066             1
+[INPUT] 1    0    [1    /1   ]  1.734949             1
+[INPUT] 1    0    [1    /1   ]  4.695379             1
+[INPUT] 2    0    [1    /1   ]  0.176684             1
+[INPUT] 2    0    [1    /1   ]  0.451746             1
+[INPUT] 2    0    [1    /1   ]  1.155025             1
+[INPUT] 2    0    [1    /1   ]  2.953168             1
+[INPUT] 3    0    [1    /1   ]  0.408219             1
+[INPUT] 3    0    [1    /1   ]  1.100898             1
+[INPUT] 3    0    [1    /1   ]  2.968936             1
+[INPUT] 4    0    [1    /1   ]  0.661764             1
+[INPUT] 4    0    [1    /1   ]  1.81985              1
+[INPUT] O
+[INPUT] 0    0    [9    /1   ]  54.775216         -0.0012444
+                                25.616801         0.010733
+                                11.980245         0.0018889
+                                6.992317          -0.1742537
+                                2.620277          0.0017622
+                                1.225429          0.3161846
+                                0.577797          0.4512023
+                                0.268022          0.3121534
+                                0.125346          0.0511167
+[INPUT] 0    0    [1    /1   ]  1.937532             1
+[INPUT] 0    0    [1    /1   ]  0.935157             1
+[INPUT] 0    0    [1    /1   ]  0.384526             1
+[INPUT] 0    0    [1    /1   ]  0.160664             1
+[INPUT] 0    0    [1    /1   ]  0.064266             1
+[INPUT] 1    0    [9    /1   ]  22.217266         0.0104866
+                                10.74755          0.0366435
+                                5.315785          0.0803674
+                                2.660761          0.162701
+                                1.331816          0.2377791
+                                0.678626          0.2811422
+                                0.333673          0.2643189
+                                0.167017          0.1466014
+                                0.083598          0.0458145
+[INPUT] 1    0    [1    /1   ]  1.589967             1
+[INPUT] 1    0    [1    /1   ]  1.178227             1
+[INPUT] 1    0    [1    /1   ]  0.372674             1
+[INPUT] 1    0    [1    /1   ]  0.13058              1
+[INPUT] 1    0    [1    /1   ]  0.052232             1
+[INPUT] 2    0    [1    /1   ]  4.292433             1
+[INPUT] 2    0    [1    /1   ]  2.823972             1
+[INPUT] 2    0    [1    /1   ]  1.174596             1
+[INPUT] 2    0    [1    /1   ]  0.401152             1
+[INPUT] 2    0    [1    /1   ]  0.160461             1
+[INPUT] 3    0    [1    /1   ]  3.223721             1
+[INPUT] 3    0    [1    /1   ]  2.006788             1
+[INPUT] 3    0    [1    /1   ]  0.708666             1
+[INPUT] 3    0    [1    /1   ]  0.283466             1
+[INPUT] 4    0    [1    /1   ]  3.584495             1
+[INPUT] 4    0    [1    /1   ]  1.207657             1
+[INPUT] 4    0    [1    /1   ]  0.483063             1
+[INPUT] 5    0    [1    /1   ]  2.615818             1
+[INPUT] 5    0    [1    /1   ]  1.046327             1
+
+nuclear repulsion = 5e-201
+number of shells = 46
+number of NR pGTOs = 245
+number of NR cGTOs = 206
+basis = {'H': 'ccecp-aug-cc-pv5z', 'O': 'ccecp-aug-cc-pv5z'}
+ecp = {'H': 'ccecp', 'O': 'ccecp'}
+CPU time:         0.75
+Starting UHF
+
+
+******** 1 electron system ********
+multiplicity <S^2> = 0.75  2S+1 = 2
+converged SCF energy = -0.499999675106877  <S^2> = 0.75  2S+1 = 2
+UHF <S^2> = 0.750000000000
+UHF multiplicity estimate = 2.000000000000
+Starting UCCSD
+
+******** <class 'pyscf.cc.uccsd.UCCSD'> ********
+CC2 = 0
+CCSD nocc = (1, 0), nmo = (206, 206)
+max_cycle = 100
+direct = 0
+conv_tol = 1e-08
+conv_tol_normt = 1e-06
+diis_space = 6
+diis_start_cycle = 0
+diis_start_energy_diff = 1e+09
+max_memory 660000 MB (current use 127 MB)
+Init t2, MP2 energy = -1.64007334461285e-24
+    CPU time for init mp2      0.00 sec, wall time      0.00 sec
+Init E_corr(UCCSD) = -1.64102474787525e-24
+cycle = 1  E_corr(UCCSD) = -1.12939826860584e-27  dE = 1.63989535e-24  norm(t1,t2) = 5.09364e-15
+    CPU time for UCCSD iter     44.37 sec, wall time      1.34 sec
+    CPU time for UCCSD     44.37 sec, wall time      1.34 sec
+UCCSD converged
+E(UCCSD) = -0.499999675106877  E_corr = -1.12939826860584e-27
+Starting unrestricted perturbative triples correction
+max_memory 646076 MB (13923 MB in use)
+max_memory 646076 MB (13923 MB in use)
+    CPU time for UCCSD(T)      4.30 sec, wall time      0.18 sec
+UCCSD(T) correction = 0
+
+==============================================================================
+FINAL ENERGIES
+FINAL_UHF_ENERGY_HARTREE = -0.4999996751068770
+FINAL_UCCSD_CORRELATION_ENERGY_HARTREE = -0.0000000000000000
+FINAL_UCCSD_TOTAL_ENERGY_HARTREE = -0.4999996751068770
+FINAL_TRIPLES_CORRECTION_HARTREE = 0.0000000000000000
+FINAL_UCCSD_T_TOTAL_ENERGY_HARTREE = -0.4999996751068770
+CALCULATION_COMPLETED_SUCCESSFULLY
+==============================================================================

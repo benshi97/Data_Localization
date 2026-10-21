@@ -1,0 +1,199 @@
+==============================================================================
+System: h2
+Level: ecepp_5z
+Counterpoise component: atom_1
+Atoms: [('H', (0.0, 0.0, 0.0)), ('ghost-H', (0.0, 0.0, 0.74189156))]
+Basis: {'H': '/mnt/ceph/users/bshi1/DMC/26_08_23-W417_CC/pyscf_inputs/ecepp/H.aug-cc-pV5Z-eCEPP.nwchem'}
+ECP: {'H': '/mnt/ceph/users/bshi1/DMC/26_08_23-W417_CC/pyscf_inputs/ecepp/H.aug-cc-pV5Z-eCEPP.nwchem'}
+Charge: 0; spin (2S): 1; multiplicity: 2
+Threads: 96; PySCF memory: 660000 MB
+==============================================================================
+#INFO: **** input file is /mnt/ceph/users/bshi1/DMC/26_08_23-W417_CC/W4-17_h2/ecepp_5z/atom_1/ccsd_t.py ****
+#!/usr/bin/env python3
+"""Counterpoise atom_1 calculation for W4-17 h2."""
+
+import os
+
+from pyscf import cc, gto, lib, scf
+
+
+SYSTEM = 'h2'
+LEVEL = 'ecepp_5z'
+FRAGMENT = 'atom_1'
+ATOMS = [('H', (0.0, 0.0, 0.0)), ('ghost-H', (0.0, 0.0, 0.74189156))]
+BASIS = {'H': '/mnt/ceph/users/bshi1/DMC/26_08_23-W417_CC/pyscf_inputs/ecepp/H.aug-cc-pV5Z-eCEPP.nwchem'}
+ECP = {'H': '/mnt/ceph/users/bshi1/DMC/26_08_23-W417_CC/pyscf_inputs/ecepp/H.aug-cc-pV5Z-eCEPP.nwchem'}
+CHARGE = 0
+SPIN = 1
+NTHREADS = int(os.environ.get("OMP_NUM_THREADS", "1"))
+MEMORY_MB = int(os.environ.get("PYSCF_MAX_MEMORY", "4000"))
+
+lib.num_threads(NTHREADS)
+
+print("=" * 78, flush=True)
+print(f"System: {SYSTEM}", flush=True)
+print(f"Level: {LEVEL}", flush=True)
+print(f"Counterpoise component: {FRAGMENT}", flush=True)
+print(f"Atoms: {ATOMS}", flush=True)
+print(f"Basis: {BASIS}", flush=True)
+print(f"ECP: {ECP if ECP else 'none (all electron)'}", flush=True)
+print(f"Charge: {CHARGE}; spin (2S): {SPIN}; multiplicity: {SPIN + 1}", flush=True)
+print(f"Threads: {NTHREADS}; PySCF memory: {MEMORY_MB} MB", flush=True)
+print("=" * 78, flush=True)
+
+mol = gto.M(
+    atom=ATOMS,
+    unit="Angstrom",
+    charge=CHARGE,
+    spin=SPIN,
+    basis=BASIS,
+    ecp=ECP,
+    symmetry=False,
+    max_memory=MEMORY_MB,
+    verbose=5,
+)
+
+print("Starting UHF", flush=True)
+mf = scf.UHF(mol)
+mf.conv_tol = 1.0e-10
+mf.max_cycle = 100
+mf.diis_space = 12
+mf.kernel()
+if not mf.converged:
+    raise RuntimeError("UHF did not converge")
+
+s_squared, multiplicity = mf.spin_square()
+print(f"UHF <S^2> = {s_squared:.12f}", flush=True)
+print(f"UHF multiplicity estimate = {multiplicity:.12f}", flush=True)
+
+print("Starting UCCSD", flush=True)
+uccsd = cc.UCCSD(mf)
+uccsd.conv_tol = 1.0e-8
+uccsd.max_cycle = 100
+uccsd.kernel()
+if not uccsd.converged:
+    raise RuntimeError("UCCSD did not converge")
+
+print("Starting unrestricted perturbative triples correction", flush=True)
+triples_correction = uccsd.ccsd_t()
+uccsd_t_energy = uccsd.e_tot + triples_correction
+
+print("", flush=True)
+print("=" * 78, flush=True)
+print("FINAL ENERGIES", flush=True)
+print(f"FINAL_UHF_ENERGY_HARTREE = {mf.e_tot:.16f}", flush=True)
+print(
+    f"FINAL_UCCSD_CORRELATION_ENERGY_HARTREE = {uccsd.e_corr:.16f}",
+    flush=True,
+)
+print(f"FINAL_UCCSD_TOTAL_ENERGY_HARTREE = {uccsd.e_tot:.16f}", flush=True)
+print(f"FINAL_TRIPLES_CORRECTION_HARTREE = {triples_correction:.16f}", flush=True)
+print(f"FINAL_UCCSD_T_TOTAL_ENERGY_HARTREE = {uccsd_t_energy:.16f}", flush=True)
+print("CALCULATION_COMPLETED_SUCCESSFULLY", flush=True)
+print("=" * 78, flush=True)
+#INFO: ******************** input file end ********************
+
+
+System: uname_result(system='Linux', node='worker7218', release='5.14.0-687.42.1.el9_8.x86_64', version='#1 SMP PREEMPT_DYNAMIC Wed Aug 26 12:55:43 UTC 2026', machine='x86_64')  Threads 96
+Python 3.11.11 (main, Jun 12 2025, 02:04:18) [GCC 13.3.0]
+numpy 1.26.4  scipy 1.13.0  h5py 3.11.0
+Date: Mon Sep  7 16:17:35 2026
+PySCF version 2.8.0
+PySCF path  /mnt/ceph/users/bshi1/Programs/venvs/pyscf_2.8.0/lib/python3.11/site-packages/pyscf
+
+[ENV] PYSCF_TMPDIR /tmp
+[ENV] PYSCF_MAX_MEMORY 660000
+[CONFIG] conf_file None
+[INPUT] verbose = 5
+[INPUT] max_memory = 660000 
+[INPUT] num. atoms = 2
+[INPUT] num. electrons = 1
+[INPUT] charge = 0
+[INPUT] spin (= nelec alpha-beta = 2S) = 1
+[INPUT] symmetry False subgroup None
+[INPUT] Mole.unit = Angstrom
+[INPUT] Symbol           X                Y                Z      unit          X                Y                Z       unit  Magmom
+[INPUT]  1 H      0.000000000000   0.000000000000   0.000000000000 AA    0.000000000000   0.000000000000   0.000000000000 Bohr   0.0
+[INPUT]  2 GHOST-H   0.000000000000   0.000000000000   0.741891560000 AA    0.000000000000   0.000000000000   1.401971862526 Bohr   0.0
+[INPUT] ---------------- BASIS SET ---------------- 
+[INPUT] l, kappa, [nprim/nctr], expnt,             c_1 c_2 ...
+[INPUT] H
+[INPUT] 0    0    [13   /6   ]  401.999813           0    0 2e-05    0    0    0
+                                60.239425            0    0 -0.000593    0    0    0
+                                13.741923            0    0 0.013336    0    0    0
+                                3.899741             0    0 0.043614    0    0    0
+                                1.285621             0    0 0.143743    0    0    0
+                                0.737947             1    0    0    0    0    0
+                                0.464053             0    0 0.33036    0    0    0
+                                0.278791             0    1    0    0    0    0
+                                0.18139              0    0 0.435644    0    0    0
+                                0.105325             0    0    0    1    0    0
+                                0.072692             0    0 0.176927    0    0    0
+                                0.03979              0    0    0    0    1    0
+                                0.011427             0    0    0    0    0    1
+[INPUT] 1    0    [5    /5   ]  3.612999             1    0    0    0    0
+                                1.308364             0    1    0    0    0
+                                0.47379              0    0    1    0    0
+                                0.17157              0    0    0    1    0
+                                0.054888             0    0    0    0    1
+[INPUT] 2    0    [4    /4   ]  2.148296             1    0    0    0
+                                0.817503             0    1    0    0
+                                0.311088             0    0    1    0
+                                0.118118             0    0    0    1
+[INPUT] 3    0    [3    /3   ]  1.266518             1    0    0
+                                0.449132             0    1    0
+                                0.136918             0    0    1
+[INPUT] 4    0    [2    /2   ]  0.766693             1    0
+                                0.206842             0    1
+
+nuclear repulsion = 5e-201
+number of shells = 10
+number of NR pGTOs = 174
+number of NR cGTOs = 160
+basis = {'H': '/mnt/ceph/users/bshi1/DMC/26_08_23-W417_CC/pyscf_inputs/ecepp/H.aug-cc-pV5Z-eCEPP.nwchem'}
+ecp = {'H': '/mnt/ceph/users/bshi1/DMC/26_08_23-W417_CC/pyscf_inputs/ecepp/H.aug-cc-pV5Z-eCEPP.nwchem'}
+CPU time:         9.82
+Starting UHF
+
+
+******** 1 electron system ********
+multiplicity <S^2> = 0.75  2S+1 = 2
+converged SCF energy = -0.499985815487197  <S^2> = 0.75  2S+1 = 2
+UHF <S^2> = 0.750000000000
+UHF multiplicity estimate = 2.000000000000
+Starting UCCSD
+
+******** <class 'pyscf.cc.uccsd.UCCSD'> ********
+CC2 = 0
+CCSD nocc = (1, 0), nmo = (160, 160)
+max_cycle = 100
+direct = 0
+conv_tol = 1e-08
+conv_tol_normt = 1e-06
+diis_space = 6
+diis_start_cycle = 0
+diis_start_energy_diff = 1e+09
+max_memory 660000 MB (current use 269 MB)
+Init t2, MP2 energy = -2.7613571532283e-24
+    CPU time for init mp2      0.00 sec, wall time      0.00 sec
+Init E_corr(UCCSD) = -2.7654018005822e-24
+cycle = 1  E_corr(UCCSD) = -4.64433324109811e-27  dE = 2.76075747e-24  norm(t1,t2) = 8.29269e-15
+    CPU time for UCCSD iter     37.13 sec, wall time      0.63 sec
+    CPU time for UCCSD     37.13 sec, wall time      0.63 sec
+UCCSD converged
+E(UCCSD) = -0.4999858154871969  E_corr = -4.644333241098106e-27
+Starting unrestricted perturbative triples correction
+max_memory 653522 MB (6477 MB in use)
+max_memory 653522 MB (6477 MB in use)
+    CPU time for UCCSD(T)   5819.92 sec, wall time     65.25 sec
+UCCSD(T) correction = 0
+
+==============================================================================
+FINAL ENERGIES
+FINAL_UHF_ENERGY_HARTREE = -0.4999858154871969
+FINAL_UCCSD_CORRELATION_ENERGY_HARTREE = -0.0000000000000000
+FINAL_UCCSD_TOTAL_ENERGY_HARTREE = -0.4999858154871969
+FINAL_TRIPLES_CORRECTION_HARTREE = 0.0000000000000000
+FINAL_UCCSD_T_TOTAL_ENERGY_HARTREE = -0.4999858154871969
+CALCULATION_COMPLETED_SUCCESSFULLY
+==============================================================================

@@ -1,0 +1,2 @@
+#   index    LocalEnergy         LocalEnergy_sq      LocalPotential      Kinetic             LocalECP            NonLocalECP         ElecElec            IonIon              BlockWeight         BlockCPU            AcceptRatio         
+         0   -6.0533731624e+00    3.6711138183e+01   -1.0190851274e+01    4.1374781113e+00   -1.7584866997e+01    8.9444332400e-01    4.6101065393e+00    1.8894658599e+00    8.6042671865e+08    6.0967274298e+02    9.9989769959e-01

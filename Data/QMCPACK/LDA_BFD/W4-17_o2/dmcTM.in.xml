@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<simulation>
+   <project id="dmcTM" series="0">
+      <parameter name="driver_version"      >    batched         </parameter>
+      <parameter name="max_seconds"         >    79200           </parameter>
+      <application name="qmcpack" role="molecu" class="serial" version="1.0"/>
+   </project>
+   <qmcsystem>
+      <simulationcell>
+         <parameter name="bconds">
+            n n n
+         </parameter>
+      </simulationcell>
+      <particleset name="ion0" size="2">
+         <attrib name="ionid" datatype="stringArray">
+            O O
+         </attrib>
+         <attrib name="position" datatype="posArray" condition="0">
+                  0.00000000        0.00000000        0.00000000
+                  0.00000000        0.00000000        2.28241121
+         </attrib>
+         <group name="O">
+            <parameter name="charge"              >    6                     </parameter>
+            <parameter name="valence"             >    6                     </parameter>
+            <parameter name="atomicnumber"        >    8                     </parameter>
+         </group>
+      </particleset>
+      <particleset name="e" random="yes" randomsrc="ion0">
+         <group name="u" size="7">
+            <parameter name="charge"              >    -1                    </parameter>
+         </group>
+         <group name="d" size="5">
+            <parameter name="charge"              >    -1                    </parameter>
+         </group>
+      </particleset>
+      <wavefunction name="psi0" target="e">
+         <determinantset type="MolecularOrbital" href="scf.h5" source="ion0" transform="yes" name="LCAOBSet">
+            <slaterdeterminant>
+               <determinant id="updet" size="7">
+                  <occupation mode="ground">                                                     </occupation>
+                  <coefficient size="252" spindataset="0">                                                     </coefficient>
+               </determinant>
+               <determinant id="downdet" size="5">
+                  <occupation mode="ground">                                                     </occupation>
+                  <coefficient size="252" spindataset="1">                                                     </coefficient>
+               </determinant>
+            </slaterdeterminant>
+         </determinantset>
+         <jastrow type="One-Body" name="J1" function="bspline" source="ion0" print="yes">
+            <correlation elementType="O" size="16" rcut="8.0" cusp="0.0">
+               <coefficients id="eO" type="Array">                  
+-1.72155784 -1.647085641 -1.438889863 -1.149814099 -0.8786300064 -0.6742691993 
+-0.5316639691 -0.4180841144 -0.317293555 -0.2274997069 -0.1549099859 -0.09511396474 
+-0.05162263823 -0.02759067775 -0.01483773551 -0.007774742531
+               </coefficients>
+            </correlation>
+         </jastrow>
+         <jastrow type="Two-Body" name="J2" function="bspline" print="yes">
+            <correlation speciesA="u" speciesB="u" size="20" rcut="10.0">
+               <coefficients id="uu" type="Array">                  
+0.4199112356 0.3278728865 0.2599027835 0.209150735 0.170961336 0.1413750373 
+0.116833852 0.09518239081 0.07564352085 0.05875462602 0.04603521254 0.03687489402 
+0.03026153242 0.02722727273 0.02722254347 0.02916306655 0.0347244344 0.03912106468 
+0.03680877421 0.03099434246
+               </coefficients>
+            </correlation>
+            <correlation speciesA="u" speciesB="d" size="20" rcut="10.0">
+               <coefficients id="ud" type="Array">                  
+0.5947809461 0.4151307693 0.2915250165 0.2088497283 0.1552456583 0.1198877206 
+0.09475132471 0.0744033302 0.05587479732 0.04011500815 0.0288073536 0.02144477547 
+0.01691946085 0.01450276735 0.01422425712 0.01831445925 0.02216810743 0.02675835319 
+0.0229495766 0.01742201254
+               </coefficients>
+            </correlation>
+         </jastrow>
+         <jastrow type="eeI" name="J3" function="polynomial" print="yes" source="ion0">
+            <correlation ispecies="O" especies1="u" especies2="u" isize="3" esize="3" rcut="8.0">
+               <coefficients id="uuO" type="Array">                  
+7.413128737e-05 1.220976156e-05 -0.0001140617964 -5.315368526e-05 1.039287124e-05 
+1.401833793e-05 -8.672009228e-05 -2.067302648e-05 -7.315798641e-05 4.227446364e-06 
+-4.125134028e-05 7.027568348e-05 1.580754084e-05 3.177760362e-05 -8.146183959e-06 
+-9.318892747e-07 5.055725614e-05 3.328555319e-05 -2.743875703e-05 -5.894345188e-06 
+-2.961535114e-05 8.744331304e-07 1.148280957e-06 1.019691015e-05 6.648556912e-07 
+-3.905887213e-07
+               </coefficients>
+            </correlation>
+            <correlation ispecies="O" especies1="u" especies2="d" isize="3" esize="3" rcut="8.0">
+               <coefficients id="udO" type="Array">                  
+1.189971117e-05 6.03266182e-05 3.762697697e-05 -2.965816196e-05 -5.715279151e-06 
+4.751642391e-06 8.144729875e-05 5.14083932e-05 3.017120095e-05 -6.121019498e-05 
+-6.108320058e-06 -7.504678206e-05 4.436411263e-06 -3.290479032e-05 -3.25353915e-06 
+-3.31716654e-07 0.0001294973697 -9.77847967e-05 9.152146094e-05 -1.697125206e-05 
+3.70149887e-06 -1.274997361e-05 3.553949622e-06 -5.636013875e-06 4.002855365e-06 
+-1.085378468e-06
+               </coefficients>
+            </correlation>
+         </jastrow>
+      </wavefunction>
+      <hamiltonian name="h0" type="generic" target="e">
+         <pairpot type="coulomb" name="ElecElec" source="e" target="e"/>
+         <pairpot type="coulomb" name="IonIon" source="ion0" target="ion0"/>
+         <pairpot type="pseudo" name="PseudoPot" source="ion0" wavefunction="psi0" format="xml" DLA="no">
+            <pseudo elementType="O" href="O.BFD.xml"/>
+         </pairpot>
+      </hamiltonian>
+   </qmcsystem>
+   <qmc method="vmc" move="pbyp">
+      <parameter name="total_walkers"       >    102400          </parameter>
+      <parameter name="crowds"              >    1               </parameter>
+      <parameter name="warmupSteps"         >    30              </parameter>
+      <parameter name="blocks"              >    10              </parameter>
+      <parameter name="steps"               >    20              </parameter>
+      <parameter name="subSteps"            >    3               </parameter>
+      <parameter name="timestep"            >    0.1             </parameter>
+      <parameter name="useDrift"            >    no              </parameter>
+   </qmc>
+   <qmc method="dmc" move="pbyp" checkpoint="1">
+      <parameter name="total_walkers"       >    102400          </parameter>
+      <parameter name="crowds"              >    1               </parameter>
+      <parameter name="warmupSteps"         >    1666            </parameter>
+      <parameter name="blocks"              >    60              </parameter>
+      <parameter name="steps"               >    2800            </parameter>
+      <parameter name="timestep"            >    0.003           </parameter>
+      <parameter name="nonlocalmoves"       >    v3              </parameter>
+      <parameter name="branching_cutoff_scheme">    ZSGMA           </parameter>
+      <parameter name="branching_cutoff_scheme">    ZSGMA           </parameter>
+   </qmc>
+</simulation>
