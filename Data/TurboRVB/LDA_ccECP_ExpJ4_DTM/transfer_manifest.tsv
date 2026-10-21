@@ -1,0 +1,6 @@
+status	system	alat	sample_bins	local_result	source_result
+complete	W4-17_n2	-0.1	111232	W4-17_n2/fort_alat_-0.1.21.1	archer_qmc3:/mnt/lustre/a2fs-work4/work/e973/e973/bshi_qmc3/Localization/26_08_25-Turbo_TM/qmc_results_J4/W4-17_n2/lrdmc-workflow-dlatm-3e-5/alat_-0.1/fort.21.1
+complete	W4-17_n2	-0.15	231398	W4-17_n2/fort_alat_-0.15.21.1	archer_qmc3:/mnt/lustre/a2fs-work4/work/e973/e973/bshi_qmc3/Localization/26_08_25-Turbo_TM/qmc_results_J4/W4-17_n2/lrdmc-workflow-dlatm-3e-5/alat_-0.15/fort.21.1
+complete	W4-17_n2	-0.2	111726	W4-17_n2/fort_alat_-0.2.21.1	archer_qmc3:/mnt/lustre/a2fs-work4/work/e973/e973/bshi_qmc3/Localization/26_08_25-Turbo_TM/qmc_results_J4/W4-17_n2/lrdmc-workflow-dlatm-3e-5/alat_-0.2/fort.21.1
+complete	W4-17_n2	-0.25	136976	W4-17_n2/fort_alat_-0.25.21.1	archer_qmc3:/mnt/lustre/a2fs-work4/work/e973/e973/bshi_qmc3/Localization/26_08_25-Turbo_TM/qmc_results_J4/W4-17_n2/lrdmc-workflow-dlatm-3e-5/alat_-0.25/fort.21.1
+complete	W4-17_n2	-0.3	115173	W4-17_n2/fort_alat_-0.3.21.1	archer_qmc3:/mnt/lustre/a2fs-work4/work/e973/e973/bshi_qmc3/Localization/26_08_25-Turbo_TM/qmc_results_J4/W4-17_n2/lrdmc-workflow-dlatm-3e-5/alat_-0.3/fort.21.1
