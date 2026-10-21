@@ -1,0 +1,27 @@
+\begin{table*}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{\label{tab:atomization_localization_lda_bfd}QMCPACK LDA/BFD atomization energies for the 12 diatomics using LA, TM, DLA, and DTM, together with the corrected all-electron reference, in kcal mol$^{-1}$. LA uses $\tau=0.03$ Ha$^{-1}$ and the other schemes use $0.003$ Ha$^{-1}$. The reference uses the matching determinant at $\tau=0.0003$ Ha$^{-1}$. Uncertainties are one propagated statistical standard error, assuming no uncertainty in $\Delta_{\rm PP}$.}
+\begin{adjustbox}{max width=1.0\textwidth}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \shortstack{LA\\$\tau=0.03$} & \shortstack{TM\\$\tau=0.003$} & \shortstack{DLA\\$\tau=0.003$} & \shortstack{DTM\\$\tau=0.003$} & AE-DMC+$\Delta_{\rm PP}$ \\
+\midrule
+H$_2$ & $109.91\pm0.01$ & $109.93\pm0.01$ & $109.93\pm0.01$ & $109.93\pm0.00$ & $109.93\pm0.01$ \\
+CH & $82.81\pm0.02$ & $82.67\pm0.02$ & $83.68\pm0.02$ & $83.68\pm0.02$ & $83.06\pm0.04$ \\
+CF & $131.13\pm0.03$ & $130.85\pm0.03$ & $132.55\pm0.03$ & $132.07\pm0.03$ & $131.21\pm0.08$ \\
+NH & $80.73\pm0.02$ & $80.58\pm0.01$ & $81.85\pm0.02$ & $81.85\pm0.01$ & $81.21\pm0.04$ \\
+OH & $104.31\pm0.02$ & $104.21\pm0.02$ & $105.00\pm0.02$ & $104.55\pm0.02$ & $104.22\pm0.05$ \\
+HF & $137.43\pm0.02$ & $137.30\pm0.01$ & $138.08\pm0.02$ & $137.43\pm0.02$ & $137.13\pm0.04$ \\
+N$_2$ & $220.94\pm0.04$ & $220.17\pm0.03$ & $224.02\pm0.03$ & $222.52\pm0.03$ & $221.27\pm0.13$ \\
+CO & $257.98\pm0.04$ & $257.42\pm0.03$ & $260.57\pm0.03$ & $258.96\pm0.03$ & $257.66\pm0.12$ \\
+CN & $176.00\pm0.03$ & $175.38\pm0.03$ & $179.56\pm0.03$ & $177.95\pm0.03$ & $176.19\pm0.11$ \\
+NO & $145.61\pm0.04$ & $144.94\pm0.02$ & $147.32\pm0.03$ & $146.37\pm0.02$ & $145.56\pm0.09$ \\
+O$_2$ & $117.08\pm0.04$ & $116.72\pm0.04$ & $117.65\pm0.05$ & $116.90\pm0.04$ & $116.60\pm0.11$ \\
+F$_2$ & $33.21\pm0.04$ & $32.94\pm0.02$ & $32.67\pm0.04$ & $32.63\pm0.03$ & $32.41\pm0.10$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\end{table*}

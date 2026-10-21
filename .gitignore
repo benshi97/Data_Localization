@@ -1,0 +1,43 @@
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test and analysis caches
+.pytest_cache/
+.mypy_cache/
+
+# Rebuildable SI table layout-check artifacts
+Analysis/26_10_11-SI_Tables/preview.aux
+Analysis/26_10_11-SI_Tables/preview.log
+Analysis/26_10_11-SI_Tables/preview.pdf
+Analysis/26_10_11-SI_Tables/preview-*.png
+Analysis/26_10_11-SI_Tables/previewNotes.bib
+
+# SI figure PDF-rendering checks (publication exports remain in Figures)
+Analysis/26_10_11-SI_Figures/*-1.png
+
+# Local preview builds and verification reports
+Analysis/*/*-1.png
+Analysis/*/*.aux
+Analysis/*/*.log
+Analysis/*/*.out
+Analysis/*/*.pdf
+Analysis/*/*Notes.bib
+Analysis/*/*_preview.tex
+Analysis/*/verification.json
+
+# Superseded outputs and local upload bookkeeping
+Analysis/26_10_11-SI_Figures/retired/
+Analysis/26_10_21-GitHub_Data_Upload/
+Figures/Figure_1_LDA_ccECP_localization_schemes.svg
+
+# Local environments
+.venv/
+venv/
+
+# macOS Finder metadata
+.DS_Store

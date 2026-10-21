@@ -1,0 +1,28 @@
+\begin{table*}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{\label{tab:atomization_tm_jastrow_ldaccecp}LDA/ccECP TM atomization energies for the 12 diatomics with QMCPACK ($J^{\rm spline2}$ and $J^{\rm spline3}$) and TurboRVB ($J^{\rm exp3}$, $J^{\rm pade3}$, and $J^{\rm exp4}$) Jastrow treatments, in kcal mol$^{-1}$. Uncertainties are one propagated statistical standard error. We report the range across each code's Jastrow treatments and the inter-code difference $\Delta D_e=D_e^{\rm TurboRVB,exp3}-D_e^{\rm QMCPACK,spline3}$.}
+\begin{adjustbox}{max width=1.0\textwidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{QMCPACK} & \multicolumn{4}{c}{TurboRVB} & Difference \\ \cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-9}
+ & $J^{\rm spline2}$ & $J^{\rm spline3}$ & Range & $J^{\rm exp3}$ & $J^{\rm pade3}$ & $J^{\rm exp4}$ & Range & $\Delta D_e$ \\
+\midrule
+H$_2$ & $109.48\pm0.00$ & $109.48\pm0.00$ & $0.00$ & $109.47\pm0.02$ & $109.50\pm0.02$ & $109.46\pm0.02$ & $0.03$ & $-0.01\pm0.03$ \\
+CH & $83.46\pm0.02$ & $83.36\pm0.02$ & $0.10$ & $83.43\pm0.03$ & $83.45\pm0.03$ & $83.46\pm0.03$ & $0.04$ & $0.07\pm0.04$ \\
+CF & $130.53\pm0.03$ & $131.09\pm0.02$ & $0.55$ & $130.99\pm0.04$ & $131.01\pm0.04$ & $130.96\pm0.04$ & $0.05$ & $-0.10\pm0.04$ \\
+NH & $82.54\pm0.02$ & $82.30\pm0.01$ & $0.24$ & $82.66\pm0.03$ & $82.62\pm0.03$ & $82.72\pm0.03$ & $0.10$ & $0.37\pm0.03$ \\
+OH & $106.61\pm0.03$ & $106.66\pm0.02$ & $0.05$ & $106.72\pm0.03$ & $106.69\pm0.03$ & $106.71\pm0.03$ & $0.03$ & $0.06\pm0.04$ \\
+HF & $141.68\pm0.04$ & $141.78\pm0.02$ & $0.11$ & $141.78\pm0.03$ & $141.73\pm0.03$ & $141.76\pm0.03$ & $0.05$ & $0.00\pm0.03$ \\
+N$_2$ & $222.59\pm0.05$ & $222.24\pm0.03$ & $0.35$ & $223.29\pm0.05$ & $223.01\pm0.05$ & $223.30\pm0.05$ & $0.29$ & $1.05\pm0.06$ \\
+CO & $258.37\pm0.03$ & $258.59\pm0.03$ & $0.22$ & $258.86\pm0.04$ & $258.90\pm0.04$ & $258.80\pm0.04$ & $0.10$ & $0.28\pm0.05$ \\
+CN & $177.03\pm0.06$ & $176.84\pm0.03$ & $0.19$ & $177.47\pm0.04$ & $177.37\pm0.04$ & $177.50\pm0.04$ & $0.13$ & $0.63\pm0.05$ \\
+NO & $146.08\pm0.04$ & $145.99\pm0.02$ & $0.09$ & $146.67\pm0.04$ & $146.50\pm0.04$ & $146.62\pm0.04$ & $0.17$ & $0.68\pm0.05$ \\
+O$_2$ & $116.18\pm0.06$ & $116.32\pm0.04$ & $0.13$ & $116.42\pm0.05$ & $116.35\pm0.04$ & $116.39\pm0.05$ & $0.07$ & $0.10\pm0.06$ \\
+F$_2$ & $32.59\pm0.06$ & $32.82\pm0.04$ & $0.23$ & $32.74\pm0.05$ & $32.76\pm0.05$ & $32.72\pm0.05$ & $0.04$ & $-0.08\pm0.06$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\end{table*}

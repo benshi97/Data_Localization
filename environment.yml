@@ -1,0 +1,12 @@
+name: skzcam
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - ipykernel
+  - jupyterlab
+  - matplotlib
+  - numpy
+  - pandas
+  - jinja2
+  - pyblock
