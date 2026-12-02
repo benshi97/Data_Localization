@@ -9,4 +9,6 @@ dependencies:
   - numpy
   - pandas
   - jinja2
-  - pyblock
+  - pip
+  - pip:
+      - pyblock==0.6
