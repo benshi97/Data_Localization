@@ -1,0 +1,27 @@
+{
+  "source": "Karton, Sylvetsky, and Martin, W4-17, Table S2, https://doi.org/10.1002/jcc.24854",
+  "units": "kcal/mol",
+  "columns": ["published_TAE_e", "scalar_relativistic", "spin_orbit", "diagonal_BO"],
+  "dimers": {
+    "h2": [109.51, 0.00, 0.00, 0.02],
+    "ch": [84.03, -0.04, -0.04, -0.11],
+    "cf": [132.21, -0.16, -0.36, 0.01],
+    "nh": [82.98, -0.07, 0.00, -0.05],
+    "oh": [107.05, -0.12, -0.02, 0.00],
+    "hf": [141.12, -0.20, -0.39, 0.06],
+    "n2": [228.36, -0.14, 0.00, 0.01],
+    "co": [259.26, -0.16, -0.31, 0.01],
+    "cn": [181.13, -0.16, -0.08, 0.02],
+    "no": [152.51, -0.19, -0.05, 0.01],
+    "o2": [120.21, -0.18, -0.45, 0.01],
+    "f2": [38.25, -0.03, -0.77, 0.00]
+  },
+  "connected_sextuple_corrections": {
+    "cf": {
+      "value": -0.0013709896641245223,
+      "method": "CCSDTQ56 minus CCSDTQ5 atomization energy at VDZ(p,s)",
+      "source": "Semidalas, Karton, and Martin, W4Λ (2024), https://doi.org/10.1021/acs.jpca.3c08158",
+      "data": "https://doi.org/10.6084/m9.figshare.24806913.v1, ESI.xlsx, Components!BZ150"
+    }
+  }
+}

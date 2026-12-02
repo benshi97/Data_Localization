@@ -1,5 +1,5 @@
 configuration,system,method,timestep_Ha^-1,source,reason
-LDA_ccECP,ch,LA,0.001,Data/QMCPACK/LDA_ccECP/W4-17_ch/dmcLA_ts0.001.s001.scalar.dat,Only 1 production block; no standard error
-LDA_ccECP,nh,LA,0.001,Data/QMCPACK/LDA_ccECP/W4-17_nh/dmcLA_ts0.001.s001.scalar.dat,Failed run: non-finite scalar values; no finite-prefix estimate used
+LDA_ccECP,ch,LA,0.001,Data/QMCPACK/LDA_ccECP/W4-17_ch/dmcLA_ts0.001.s001.scalar.dat,Insufficient blocks or non-finite energies
+LDA_ccECP,nh,LA,0.001,Data/QMCPACK/LDA_ccECP/W4-17_nh/dmcLA_ts0.001.s001.scalar.dat,Insufficient blocks or non-finite energies
 LDA_ccECP,ch,LA,0.001,,Molecular or same-timestep atomic estimate unavailable
 LDA_ccECP,nh,LA,0.001,,Molecular or same-timestep atomic estimate unavailable
