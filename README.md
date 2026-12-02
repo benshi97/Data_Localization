@@ -1,4 +1,4 @@
-# Assessing pseudopotential localization approximations for diffusion quantum Monte Carlo for atomization energies
+# Pseudopotential localization errors in diffusion quantum Monte Carlo atomization energies
 
 <a target="_blank" href="https://colab.research.google.com/github/benshi97/Data_Localization/blob/main/analyse.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
